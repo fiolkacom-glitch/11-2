@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио лабораторных работ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #0d1117;
+            --secondary-color: #161b22;
+            --accent-color: #58a6ff;
+            --accent-secondary: #f778ba;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --card-bg: #161b22;
+            --gradient-bg: linear-gradient(135deg, #0d1117 0%, #1a1f29 100%);
+            --gradient-accent: linear-gradient(135deg, #58a6ff 0%, #1f6feb 100%);
+            --gradient-secondary: linear-gradient(135deg, #f778ba 0%, #db61a2 100%);
+            --border-color: #30363d;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            padding-top: 76px;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--accent-color) !important;
+            font-size: 1.4rem;
+        }
+        
+        .navbar-brand span {
+            color: var(--accent-secondary);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-primary) !important;
+            margin: 0 5px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(88, 166, 255, 0.1);
+            color: var(--accent-color) !important;
+        }
+        
+        .hero-section {
+            background: var(--gradient-bg);
+            color: var(--text-primary);
+            padding: 80px 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%2358a6ff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .hero-title {
+            font-weight: 800;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: var(--text-secondary);
+        }
+        
+        .carousel-section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-accent);
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .carousel-item {
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+        }
+        
+        .carousel-item-1 {
+            background: linear-gradient(135deg, #0d1117 0%, #1a1f29 100%);
+        }
+        
+        .carousel-item-2 {
+            background: linear-gradient(135deg, #161b22 0%, #21262d 100%);
+        }
+        
+        .carousel-item-3 {
+            background: linear-gradient(135deg, #1a1f29 0%, #262b33 100%);
+        }
+        
+        .carousel-item-4 {
+            background: linear-gradient(135deg, #21262d 0%, #2d3239 100%);
+        }
+        
+        .carousel-item-5 {
+            background: linear-gradient(135deg, #262b33 0%, #32373f 100%);
+        }
+        
+        .carousel-caption-wrapper {
+            background: rgba(22, 27, 34, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .carousel-caption-title {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .carousel-caption-text {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(88, 166, 255, 0.3);
+            border: 2px solid transparent;
+            margin: 0 5px;
+        }
+        
+        .carousel-indicators .active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: scale(1.2);
+        }
+        
+        .lab-card {
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            background-color: var(--card-bg);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .lab-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-color);
+        }
+        
+        .card-header {
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            padding: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .card-subtitle {
+            color: var(--accent-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        
+        .tech-badge {
+            background-color: rgba(88, 166, 255, 0.15);
+            color: var(--accent-color);
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            display: inline-block;
+            border: 1px solid rgba(88, 166, 255, 0.3);
+        }
+        
+        .card-footer {
+            background-color: rgba(22, 27, 34, 0.8);
+            border-top: 1px solid var(--border-color);
+            padding: 20px;
+        }
+        
+        .controls-section {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-modern {
+            border-radius: 8px;
+            font-weight: 500;
+            padding: 10px 20px;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary-modern {
+            background: var(--gradient-accent);
+            color: white;
+        }
+        
+        .btn-primary-modern:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(88, 166, 255, 0.3);
+        }
+        
+        .btn-secondary-modern {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+        
+        .btn-outline-modern {
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            background: transparent;
+        }
+        
+        .btn-outline-modern:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+        
+        .dropdown-modern .dropdown-menu {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            background-color: var(--card-bg);
+        }
+        
+        .dropdown-modern .dropdown-item {
+            border-radius: 6px;
+            padding: 10px 15px;
+            transition: all 0.2s;
+            color: var(--text-primary);
+        }
+        
+        .dropdown-modern .dropdown-item:hover {
+            background-color: rgba(88, 166, 255, 0.1);
+            color: var(--accent-color);
+        }
+        
+        .progress-modern {
+            height: 12px;
+            border-radius: 6px;
+            background-color: rgba(88, 166, 255, 0.1);
+        }
+        
+        .progress-modern .progress-bar {
+            border-radius: 6px;
+            background: var(--gradient-accent);
+        }
+        
+        .form-select, .form-control {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        .form-select:focus, .form-control:focus {
+            background-color: var(--card-bg);
+            border-color: var(--accent-color);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 0.25rem rgba(88, 166, 255, 0.25);
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        
+        .form-label {
+            color: var(--text-primary);
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--text-primary);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-title {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            margin-top: 40px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .text-muted {
+            color: var(--text-secondary) !important;
+        }
+        
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            filter: invert(1) brightness(2);
+        }
+        
+        .btn-scroll-group {
+            display: flex;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .btn-scroll-group::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .btn-scroll-group::-webkit-scrollbar-track {
+            background: rgba(88, 166, 255, 0.1);
+            border-radius: 3px;
+        }
+        
+        .btn-scroll-group::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 3px;
+        }
+        
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .carousel-item {
+                height: 400px;
+            }
+            
+            .carousel-caption-wrapper {
+                left: 20px;
+                right: 20px;
+                max-width: none;
+                bottom: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .carousel-item {
+                height: 350px;
+            }
+            
+            .controls-section {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .hero-section {
+                padding: 60px 0;
+            }
+            
+            .carousel-item {
+                height: 300px;
+            }
+            
+            .carousel-caption-wrapper {
+                padding: 20px;
+                bottom: 15px;
+                left: 15px;
+                right: 15px;
+            }
+            
+            .carousel-caption-title {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .glow-effect {
+            position: relative;
+        }
+        
+        .glow-effect::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-accent);
+            border-radius: 17px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .lab-card:hover .glow-effect::after {
+            opacity: 0.3;
+        }
+        
+        .stats-badge {
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            color: var(--accent-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-code-slash me-2"></i>Dark<span>Portfolio</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">
+                            <i class="bi bi-house me-1"></i>Главная
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#carousel">
+                            <i class="bi bi-images me-1"></i>Карусель
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#controls">
+                            <i class="bi bi-sliders me-1"></i>Элементы
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#labs">
+                            <i class="bi bi-folder-check me-1"></i>Все работы
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://github.com/fiolkacom-glitch" target="_blank">
+                            <i class="bi bi-github me-1"></i>GitHub
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title fade-in-up">Портфолио лабораторных работ</h1>
+                    <p class="hero-subtitle fade-in-up">Коллекция выполненных проектов по веб-разработке в темной эстетике. Демонстрация навыков работы с современными технологиями.</p>
+                    <div class="mt-4 fade-in-up">
+                        <a href="#labs" class="btn btn-modern btn-primary-modern me-3">Смотреть работы</a>
+                        <a href="#carousel" class="btn btn-modern btn-outline-modern">Избранные проекты</a>
+                    </div>
+                    <div class="mt-4">
+                        <span class="stats-badge me-2">12 проектов</span>
+                        <span class="stats-badge me-2">100% завершено</span>
+                        <span class="stats-badge">Темная тема</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="carousel" class="carousel-section">
+            <h2 class="section-title">Избранные проекты</h2>
+            <p class="text-muted mb-4">Лучшие работы, демонстрирующие ключевые навыки веб-разработки</p>
+            
+            <div id="labCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#labCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#labCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#labCarousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#labCarousel" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#labCarousel" data-bs-slide-to="4"></button>
+                </div>
+                
+                <div class="carousel-inner">
+                    <div class="carousel-item active carousel-item-1">
+                        <div class="carousel-caption-wrapper">
+                            <h3 class="carousel-caption-title">Проект "Кошки"</h3>
+                            <p class="carousel-caption-text">Интерактивная галерея с различными породами кошек. Проект демонстрирует навыки работы с CSS Grid, Flexbox и адаптивной версткой. Включает анимации и hover-эффекты.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">CSS Grid</span>
+                                <span class="tech-badge">Адаптивный дизайн</span>
+                                <span class="tech-badge">Flexbox</span>
+                            </div>
+                            <a href="https://fiolkacom-glitch.github.io/cats/" target="_blank" class="btn btn-modern btn-primary-modern mt-3">
+                                <i class="bi bi-eye me-1"></i>Посмотреть проект
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item carousel-item-2">
+                        <div class="carousel-caption-wrapper">
+                            <h3 class="carousel-caption-title">Проект "Город"</h3>
+                            <p class="carousel-caption-text">Динамическая карта города с интерактивными элементами. Использует современный JavaScript для создания интерактивных карт, фильтров и поиска по объектам.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Интерактивность</span>
+                                <span class="tech-badge">Карты</span>
+                            </div>
+                            <a href="https://fiolkacom-glitch.github.io/city/" target="_blank" class="btn btn-modern btn-primary-modern mt-3">
+                                <i class="bi bi-eye me-1"></i>Посмотреть проект
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item carousel-item-3">
+                        <div class="carousel-caption-wrapper">
+                            <h3 class="carousel-caption-title">Проект "Ford"</h3>
+                            <p class="carousel-caption-text">Корпоративный сайт автомобильной компании с каталогом автомобилей. Адаптивный дизайн, сетки Bootstrap и интерактивные элементы навигации.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">HTML/CSS</span>
+                                <span class="tech-badge">Адаптивность</span>
+                                <span class="tech-badge">Каталог</span>
+                            </div>
+                            <a href="https://fiolkacom-glitch.github.io/ford/" target="_blank" class="btn btn-modern btn-primary-modern mt-3">
+                                <i class="bi bi-eye me-1"></i>Посмотреть проект
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item carousel-item-4">
+                        <div class="carousel-caption-wrapper">
+                            <h3 class="carousel-caption-title">Проект "Цвета"</h3>
+                            <p class="carousel-caption-text">Интерактивный инструмент для работы с цветовыми палитрами. Позволяет создавать, сохранять и экспортировать цветовые схемы с предпросмотром в реальном времени.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Цветовые схемы</span>
+                                <span class="tech-badge">Интерактивность</span>
+                            </div>
+                            <a href="https://fiolkacom-glitch.github.io/colours/" target="_blank" class="btn btn-modern btn-primary-modern mt-3">
+                                <i class="bi bi-eye me-1"></i>Посмотреть проект
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item carousel-item-5">
+                        <div class="carousel-caption-wrapper">
+                            <h3 class="carousel-caption-title">Лабораторная 5</h3>
+                            <p class="carousel-caption-text">Пятая лабораторная работа по веб-разработке, демонстрирующая навыки работы с HTML и CSS. Включает современные техники верстки и стилизации.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">HTML</span>
+                                <span class="tech-badge">CSS</span>
+                                <span class="tech-badge">Верстка</span>
+                            </div>
+                            <a href="https://fiolkacom-glitch.github.io/lb5/" target="_blank" class="btn btn-modern btn-primary-modern mt-3">
+                                <i class="bi bi-eye me-1"></i>Посмотреть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-control-prev" type="button" data-bs-target="#labCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#labCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </section>
+
+        <section id="controls" class="controls-section">
+            <h2 class="section-title">Компоненты интерфейса</h2>
+            <p class="text-muted mb-4">Интерактивные элементы управления, реализованные с использованием Bootstrap</p>
+            
+            <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3" style="color: var(--accent-color);">Кнопки и группы</h5>
+                    <div class="mb-4">
+                        <p class="text-muted small mb-2">Стилизованные кнопки:</p>
+                        <button class="btn btn-modern btn-primary-modern me-2 mb-2">Основная</button>
+                        <button class="btn btn-modern btn-secondary-modern me-2 mb-2">Вторичная</button>
+                        <button class="btn btn-modern btn-outline-modern mb-2">Контурная</button>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-muted small mb-2">Группа кнопок с прокруткой:</p>
+                        <div class="btn-scroll-group">
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-modern">HTML/CSS</button>
+                                <button type="button" class="btn btn-outline-modern">JavaScript</button>
+                                <button type="button" class="btn btn-outline-modern">Flexbox</button>
+                                <button type="button" class="btn btn-outline-modern">Grid</button>
+                                <button type="button" class="btn btn-outline-modern">Bootstrap</button>
+                                <button type="button" class="btn btn-outline-modern">Адаптивность</button>
+                                <button type="button" class="btn btn-outline-modern">Интерактивность</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3" style="color: var(--accent-color);">Навигация и прогресс</h5>
+                    <div class="mb-4">
+                        <p class="text-muted small mb-2">Выпадающее меню:</p>
+                        <div class="dropdown dropdown-modern">
+                            <button class="btn btn-modern btn-outline-modern dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-filter me-1"></i>Фильтр по категориям
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#labs">HTML/CSS проекты</a></li>
+                                <li><a class="dropdown-item" href="#labs">JavaScript проекты</a></li>
+                                <li><a class="dropdown-item" href="#labs">Адаптивная верстка</a></li>
+                                <li><hr class="dropdown-divider" style="border-color: var(--border-color);"></li>
+                                <li><a class="dropdown-item" href="#labs">Все работы</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-muted small mb-2">Индикаторы прогресса:</p>
+                        <div class="mb-3">
+                            <label class="form-label">Выполнение проектов: 12 из 12</label>
+                            <div class="progress progress-modern">
+                                <div class="progress-bar" role="progressbar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="form-label">Уровень сложности: 85%</label>
+                            <div class="progress progress-modern">
+                                <div class="progress-bar" role="progressbar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <h5 class="fw-bold mb-3" style="color: var(--accent-color);">Формы и выбор</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="labSelect" class="form-label">Выберите проект для просмотра:</label>
+                                <select class="form-select" id="labSelect">
+                                    <option selected>Выберите проект из списка</option>
+                                    <option value="1">Проект "Кошки"</option>
+                                    <option value="2">Проект "Город"</option>
+                                    <option value="3">Главная страница</option>
+                                    <option value="4">Проект "Ford"</option>
+                                    <option value="5">Проект "Цвета"</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Статус работ:</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="completedCheck" checked>
+                                    <label class="form-check-label" for="completedCheck">
+                                        Все проекты завершены
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="checkedCheck" checked>
+                                    <label class="form-check-label" for="checkedCheck">
+                                        Проекты доступны онлайн
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="labs" class="mb-5">
+            <h2 class="section-title">Все проекты</h2>
+            <p class="text-muted mb-4">Полная коллекция выполненных лабораторных работ</p>
+            
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Проект "Кошки"</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Интерактивная галерея</h6>
+                            <p class="card-text">Интерактивная галерея с различными породами кошек. Проект демонстрирует навыки работы с CSS Grid, Flexbox и адаптивной версткой.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">HTML</span>
+                                <span class="tech-badge">CSS</span>
+                                <span class="tech-badge">Grid</span>
+                                <span class="tech-badge">Адаптивность</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/cats/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть проект
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Проект "Город"</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Интерактивная карта</h6>
+                            <p class="card-text">Динамическая карта города с интерактивными элементами. Использует JavaScript для создания интерактивных карт и фильтров.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Интерактивность</span>
+                                <span class="tech-badge">Карты</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/city/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть проект
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Главная страница</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Навигационный хаб</h6>
+                            <p class="card-text">Навигационная страница со ссылками на все проекты. Простая и понятная структура для быстрого доступа ко всем работам.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">HTML</span>
+                                <span class="tech-badge">Навигация</span>
+                                <span class="tech-badge">Ссылки</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/-/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть проект
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Проект "Ford"</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Автомобильный каталог</h6>
+                            <p class="card-text">Корпоративный сайт автомобильной компании с каталогом автомобилей. Адаптивный дизайн и интерактивные элементы навигации.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">HTML/CSS</span>
+                                <span class="tech-badge">Каталог</span>
+                                <span class="tech-badge">Адаптивность</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/ford/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть проект
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Проект "Цвета"</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Цветовые палитры</h6>
+                            <p class="card-text">Интерактивный инструмент для работы с цветовыми палитрами. Позволяет создавать и экспортировать цветовые схемы.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Цвета</span>
+                                <span class="tech-badge">Интерактивность</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/colours/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть проект
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 5</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Основы верстки</h6>
+                            <p class="card-text">Пятая лабораторная работа по веб-разработке, демонстрирующая навыки работы с HTML и CSS, современные техники верстки.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">HTML</span>
+                                <span class="tech-badge">CSS</span>
+                                <span class="tech-badge">Верстка</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/lb5/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Блоки 6</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Блочная верстка</h6>
+                            <p class="card-text">Работа с блочной версткой и позиционированием элементов. Демонстрация различных техник расположения блоков на странице.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">CSS</span>
+                                <span class="tech-badge">Блоки</span>
+                                <span class="tech-badge">Позиционирование</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/blocks6/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть проект
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Проект -7</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Экспериментальный проект</h6>
+                            <p class="card-text">Проект с нестандартной версткой и уникальным дизайном. Демонстрация креативного подхода к веб-разработке.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">HTML</span>
+                                <span class="tech-badge">Эксперимент</span>
+                                <span class="tech-badge">Дизайн</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/-7/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть проект
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Проект -8-</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Анимационный проект</h6>
+                            <p class="card-text">Сайт с использованием анимаций и плавных переходов. Демонстрация возможностей CSS-анимаций и динамических эффектов.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">CSS</span>
+                                <span class="tech-badge">Анимации</span>
+                                <span class="tech-badge">Переходы</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/-8-/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть проект
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Проект 888</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">Числовой проект</h6>
+                            <p class="card-text">Проект с числовой тематикой и математическими элементами. Уникальный дизайн с акцентом на цифры и вычисления.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">HTML/CSS</span>
+                                <span class="tech-badge">Числа</span>
+                                <span class="tech-badge">Дизайн</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/888/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть проект
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 10.1</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">JavaScript - Часть 1</h6>
+                            <p class="card-text">Первая часть десятой лабораторной работы по JavaScript. Основы программирования и работа с базовыми конструкциями языка.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Основы</span>
+                                <span class="tech-badge">Программирование</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/10-1/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card lab-card glow-effect">
+                        <div class="card-header">
+                            <h5 class="mb-0">Лабораторная 10.2</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle">JavaScript - Часть 2</h6>
+                            <p class="card-text">Вторая часть десятой лабораторной работы. Продвинутые темы JavaScript, работа с функциями, объектами и событиями.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Продвинутый</span>
+                                <span class="tech-badge">Функции</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://fiolkacom-glitch.github.io/10.2/" target="_blank" class="btn btn-modern btn-primary-modern btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Открыть работу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Dark Portfolio</h5>
+                    <p style="color: var(--text-secondary);">Портфолио лабораторных работ в темном стиле. Коллекция проектов по веб-разработке с современным дизайном.</p>
+                    <div class="mt-3">
+                        <a href="https://github.com/fiolkacom-glitch" target="_blank" class="footer-link me-3">
+                            <i class="bi bi-github me-1"></i>GitHub
+                        </a>
+                        <a href="#home" class="footer-link">
+                            <i class="bi bi-arrow-up-circle me-1"></i>Наверх
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Технологии</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">HTML5</a></li>
+                        <li><a href="#" class="footer-link">CSS3</a></li>
+                        <li><a href="#" class="footer-link">JavaScript</a></li>
+                        <li><a href="#" class="footer-link">Bootstrap 5</a></li>
+                        <li><a href="#" class="footer-link">Адаптивный дизайн</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Информация</h5>
+                    <p style="color: var(--text-secondary);">Все работы размещены на GitHub Pages</p>
+                    <p style="color: var(--text-secondary);">12 выполненных проектов</p>
+                    <p style="color: var(--text-secondary);">Темная цветовая тема</p>
+                </div>
+            </div>
+            
+            <div class="copyright text-center">
+                <p>&copy; 2023 Dark Portfolio. Все права защищены.</p>
+                <p class="small">Создано с использованием Bootstrap 5 и темного дизайна</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавная прокрутка
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Обновление активного элемента навигации
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                });
+            });
+
+            // Инициализация карусели
+            const myCarousel = document.getElementById('labCarousel');
+            const carousel = new bootstrap.Carousel(myCarousel, {
+                interval: 6000,
+                wrap: true
+            });
+
+            // Эффект навигации при прокрутке
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
+                    navbar.style.background = 'rgba(13, 17, 23, 0.98)';
+                } else {
+                    navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
+                    navbar.style.background = 'rgba(13, 17, 23, 0.95)';
+                }
+                
+                // Активная навигация при прокрутке
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+                
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionHeight = section.clientHeight;
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Анимация появления элементов
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.lab-card, .section-title');
+                
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+                    
+                    if(elementPosition < screenPosition) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+
+            // Установка начальных стилей для анимации
+            document.querySelectorAll('.lab-card, .section-title').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll(); // Запуск при загрузке
+
+            // Обработчик для выбора лабораторной работы
+            const labSelect = document.getElementById('labSelect');
+            if (labSelect) {
+                labSelect.addEventListener('change', function() {
+                    const value = this.value;
+                    const labLinks = {
+                        '1': 'https://fiolkacom-glitch.github.io/cats/',
+                        '2': 'https://fiolkacom-glitch.github.io/city/',
+                        '3': 'https://fiolkacom-glitch.github.io/-/',
+                        '4': 'https://fiolkacom-glitch.github.io/ford/',
+                        '5': 'https://fiolkacom-glitch.github.io/colours/'
+                    };
+                    
+                    if (labLinks[value]) {
+                        window.open(labLinks[value], '_blank');
+                        this.value = '';
+                    }
+                });
+            }
+
+            // Создание эффекта перехода при наведении на карточки
+            document.querySelectorAll('.lab-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transition = 'all 0.3s ease';
+                });
+            });
+            
+            // Добавление свечения кнопкам при наведении
+            document.querySelectorAll('.btn-primary-modern').forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 10px 25px rgba(88, 166, 255, 0.4)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
